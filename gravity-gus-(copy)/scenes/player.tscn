@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(10, 14)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -6
+offset_top = -7
+offset_right = 6
+offset_bottom = 7
+color = Color(0.9569, 0.8157, 0.2471, 1.0)
+
+[node name="Cap" type="ColorRect" parent="Visual"]
+offset_left = -6
+offset_top = -7
+offset_right = 6
+offset_bottom = -3
+color = Color(0.9059, 0.2980, 0.2353, 1.0)
+
+[node name="Eye" type="ColorRect" parent="Visual"]
+offset_left = 2
+offset_top = -1
+offset_right = 4
+offset_bottom = 2
+color = Color(0.2902, 0.1373, 0.3529, 1.0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
