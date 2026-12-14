@@ -1,6 +1,0 @@
-# Godot 4+
-.godot/
-*.translation
-
-# macOS
-.DS_Store
