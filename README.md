@@ -10,6 +10,7 @@ Jeder Teil hat seinen eigenen Ordner mit Beschreibung. Antippen zum Ansehen.
 | Teil | Inhalt |
 | :--- | :--- |
 | [**Teil 1/8**](teil-1-gdd) | Game Design Document (15.10) |
+| [**Teil 2/8**](teil-2-prototyp) | Prototyp: Laufen, Springen, Schwerkraft-Flip, Level 1 (15.11) |
 
 ## Steuerung
 
