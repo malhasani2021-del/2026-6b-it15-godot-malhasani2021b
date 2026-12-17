@@ -13,6 +13,7 @@ Jeder Teil hat seinen eigenen Ordner mit Beschreibung. Antippen zum Ansehen.
 | [**Teil 2/8**](teil-2-prototyp) | Prototyp: Laufen, Springen, Schwerkraft-Flip, Level 1 (15.11) |
 | [**Teil 3/8**](teil-3-gegner) | Gegner und Spawner (15.12) |
 | [**Teil 4/8**](teil-4-hud) | Ingame-HUD (15.13) |
+| [**Teil 5/8**](teil-5-menues) | Menüs: Hauptmenü, Pause, Game Over, Einstellungen (15.14) |
 
 ## Steuerung
 

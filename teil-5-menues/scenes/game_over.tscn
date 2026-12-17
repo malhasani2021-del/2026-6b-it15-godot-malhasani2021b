@@ -1,0 +1,105 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://assets/game_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/game_over.gd" id="2_script"]
+
+[node name="GameOver" type="CanvasLayer"]
+layer = 20
+script = ExtResource("2_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1804, 0.0824, 0.2196, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DarkPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_colors/font_color = Color(0.9059, 0.298, 0.2353, 1)
+theme_override_font_sizes/font_size = 72
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LightLabel"
+text = "Punkte: 0"
+
+[node name="CoinLabel" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LightLabel"
+text = "Münzen: 0"
+
+[node name="HighscoreLabel" type="Label" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LightLabel"
+text = "Highscore: 0"
+horizontal_alignment = 1
+
+[node name="RecordLabel" type="Label" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9569, 0.8157, 0.2471, 1)
+theme_override_font_sizes/font_size = 36
+text = "Neuer Highscore!"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Root/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="AgainButton" type="Button" parent="Root/Center/Panel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Nochmal"
+
+[node name="MenuButton" type="Button" parent="Root/Center/Panel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Hauptmenü"

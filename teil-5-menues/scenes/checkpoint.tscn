@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_cp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
+size = Vector2(16, 32)
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cp")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_cp")
+
+[node name="Pole" type="ColorRect" parent="."]
+offset_left = -1
+offset_top = -28
+offset_right = 1
+offset_bottom = 0
+color = Color(0.7412, 0.7647, 0.7804, 1.0)
+
+[node name="Flag" type="ColorRect" parent="."]
+offset_left = 1
+offset_top = -28
+offset_right = 11
+offset_bottom = -20
+color = Color(0.9059, 0.2980, 0.2353, 1.0)

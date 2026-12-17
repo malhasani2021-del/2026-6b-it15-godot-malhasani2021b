@@ -1,0 +1,238 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/heart.svg" id="2_heart"]
+[ext_resource type="Theme" path="res://assets/game_theme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="BarBackground"]
+bg_color = Color(0.2902, 0.1373, 0.3529, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2902, 0.1373, 0.3529, 1)
+
+[sub_resource type="StyleBoxFlat" id="HealthFill"]
+bg_color = Color(0.3451, 0.8392, 0.5529, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2902, 0.1373, 0.3529, 1)
+
+[sub_resource type="StyleBoxFlat" id="FlipFill"]
+bg_color = Color(0.9569, 0.8157, 0.2471, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2902, 0.1373, 0.3529, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Margin" type="MarginContainer" parent="."]
+theme = ExtResource("3_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Left" type="HBoxContainer" parent="Margin/Layout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="HealthRow" type="HBoxContainer" parent="Margin/Layout/TopRow/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Heart" type="TextureRect" parent="Margin/Layout/TopRow/Left/HealthRow"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_heart")
+stretch_mode = 5
+
+[node name="HealthBar" type="ProgressBar" parent="Margin/Layout/TopRow/Left/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarBackground")
+theme_override_styles/fill = SubResource("HealthFill")
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Margin/Layout/TopRow/Left/HealthRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "3 / 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Margin/Layout/TopRow/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Punkte: 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/Layout/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Right" type="HBoxContainer" parent="Margin/Layout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="CoinLabel" type="Label" parent="Margin/Layout/TopRow/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Münzen: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HighscoreLabel" type="Label" parent="Margin/Layout/TopRow/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Highscore: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SpacerBanner" type="Control" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Banner" type="Label" parent="Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "Welle 2!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpacerBottom" type="Control" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+mouse_filter = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="BottomLeft" type="VBoxContainer" parent="Margin/Layout/BottomRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LevelRow" type="HBoxContainer" parent="Margin/Layout/BottomRow/BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="LevelLabel" type="Label" parent="Margin/Layout/BottomRow/BottomLeft/LevelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Level 1: Wiese"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="Margin/Layout/BottomRow/BottomLeft/LevelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Stufe 1   Welle 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="FlipRow" type="HBoxContainer" parent="Margin/Layout/BottomRow/BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="FlipText" type="Label" parent="Margin/Layout/BottomRow/BottomLeft/FlipRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Flip (F)"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="FlipBar" type="ProgressBar" parent="Margin/Layout/BottomRow/BottomLeft/FlipRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarBackground")
+theme_override_styles/fill = SubResource("FlipFill")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="SpacerHint" type="Control" parent="Margin/Layout/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Margin/Layout/BottomRow"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2902, 0.1373, 0.3529, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "A/D laufen   Leertaste springen   Esc Pause   R Neustart"
+horizontal_alignment = 2
+vertical_alignment = 1
+
